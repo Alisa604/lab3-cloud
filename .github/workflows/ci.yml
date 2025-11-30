@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install Proxy deps
+      run: pip install -r proxy/requirements.txt
+
+    - name: Install Service1 deps
+      run: pip install -r service1/requirements.txt
+
+    - name: Install Service2 deps
+      run: pip install -r service2/requirements.txt
+
+    - name: Run Syntax Check
+      run: |
+        python -m py_compile proxy/main.py
+        python -m py_compile service1/main.py
+        python -m py_compile service2/main.py

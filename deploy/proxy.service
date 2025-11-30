@@ -1,0 +1,12 @@
+[Unit]
+Description=Proxy Service
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/lab3-cloud/proxy
+ExecStart=/usr/bin/python3 main.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
